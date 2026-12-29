@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CPC_EMUL_WEB — Amstrad CPC 464 / 6128</title>
+  <link rel="stylesheet" href="styles.css?v=4">
+</head>
+<body>
+  <div id="app">
+    <header id="toolbar">
+      <div class="brand">
+        <span class="brand-cpc">CPC</span><span class="brand-emu">EMUL8R</span><span class="brand-ver">WEB</span>
+      </div>
+      <div class="tb-group">
+        <button id="btn-run" class="btn primary">Pause</button>
+        <button id="btn-step" class="btn" title="Step 1 Z80 instruction">Step</button>
+        <button id="btn-reset" class="btn">Reset</button>
+      </div>
+      <div class="tb-sep"></div>
+      <div class="tb-group">
+        <button id="btn-fruity" class="btn accent">🍓 Fruity Frank</button>
+        <select id="sel-demo" title="18 Démos BASIC Locomotive"></select>
+        <button id="btn-demo" class="btn">Run BASIC</button>
+      </div>
+      <div class="tb-sep"></div>
+      <div class="tb-group">
+        <label class="btn file-btn">Charger .DSK/.SNA<input id="file-in" type="file" accept=".dsk,.sna" hidden></label>
+        <button id="btn-save-sna" class="btn">Save .SNA</button>
+      </div>
+      <div class="tb-spacer"></div>
+      <div class="tb-group">
+        <select id="sel-model" title="Modèle CPC">
+          <option value="6128" selected>CPC 6128 (128K)</option>
+          <option value="464">CPC 464 (64K)</option>
+        </select>
+        <select id="sel-mon" title="Moniteur">
+          <option value="0" selected>Couleur (CTM644)</option>
+          <option value="1">Vert (GT65)</option>
+          <option value="2">Gris</option>
+        </select>
+        <button id="btn-scanlines" class="btn active">Scanlines</button>
+        <button id="btn-audio" class="btn active">Son: ON</button>
+        <button id="btn-dbg" class="btn active">Moniteur Z80 (F9)</button>
+      </div>
+    </header>
+
+    <main id="workspace">
+      <section id="screen-pane">
+        <div id="screen-wrap" tabindex="0">
+          <canvas id="screen" width="768" height="272"></canvas>
+          <div id="scanlines"></div>
+          <div id="drop-overlay" hidden>Déposez un fichier .DSK ou .SNA</div>
+        </div>
+        <div class="kbd-hint">
+          Clavier actif en cliquant sur l'écran • <b>Fruity Frank</b> : appuyez sur <b>FEU (manette)</b> pour le mode <b>Joystick</b>, ou <b>ESPACE</b> pour le mode <b>Clavier</b> (<code>Z</code>/<code>X</code>/<code>:</code>/<code>.</code>, <code>J</code>=balle), puis <code>F</code> (Rapide) / <code>M</code> / <code>S</code> • <b>F9</b> : Moniteur Z80
+        </div>
+      </section>
+
+      <aside id="dbg-pane">
+        <div class="panel">
+          <div class="panel-hdr">Registres Z80 &amp; Puces CPC</div>
+          <pre id="reg-view" class="mono"></pre>
+        </div>
+        <div class="panel">
+          <div class="panel-hdr">Désassemblage (PC)</div>
+          <pre id="disasm-view" class="mono"></pre>
+        </div>
+        <div class="panel grow">
+          <div class="panel-hdr">
+            <div class="tab-bar">
+              <button class="tab-btn active" data-tab="mon">Moniteur Z80</button>
+              <button class="tab-btn" data-tab="asm">Exemples ASM Z80</button>
+            </div>
+            <span class="quick-asm">
+              <button class="btn xs" data-asm="ok">Ex1: OK</button>
+              <button class="btn xs" data-asm="border">Ex2: Border</button>
+              <button class="btn xs" data-asm="fill">Ex3: Fill</button>
+            </span>
+          </div>
+          <div id="tab-mon" class="tab-body">
+            <pre id="mon-out" class="mono"></pre>
+            <form id="mon-form">
+              <span class="prompt">&gt;</span>
+              <input id="mon-in" type="text" placeholder="Commande (? pour aide, A 8000, D C000, R, IO...)" autocomplete="off">
+            </form>
+          </div>
+          <div id="tab-asm" class="tab-body" hidden>
+            <div id="asm-examples-view"></div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer id="statusbar">
+      <span id="st-state" class="pill run">RUNNING</span>
+      <span id="st-disk">Disque A: Aucun</span>
+      <span id="st-joy">Manette: Aucune</span>
+      <span id="st-model">CPC 6128 (128K)</span>
+      <span class="tb-spacer"></span>
+      <span id="st-fps">50.0 Hz</span>
+    </footer>
+  </div>
+  <script type="module" src="js/app.js?v=6"></script>
+</body>
+</html>
